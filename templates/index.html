@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خط عربي | Arabic Calligraphy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --fg: #f0f0f5;
+            --muted: #6b6b7a;
+            --accent: #00f5d4;
+            --accent-secondary: #f72585;
+            --accent-tertiary: #fee440;
+            --card: rgba(20, 20, 30, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --glow-cyan: rgba(0, 245, 212, 0.5);
+            --glow-pink: rgba(247, 37, 133, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .calligraphy-font {
+            font-family: 'Aref Ruqaa', serif;
+        }
+        .bg-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-tertiary) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+            opacity: 0.3;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+        .calligraphy-bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 40px;
+            opacity: 0.08;
+        }
+        .calligraphy-letter {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(100px, 20vw, 300px);
+            color: var(--fg);
+            text-shadow: 0 0 40px var(--glow-cyan);
+            animation: letterPulse 4s ease-in-out infinite;
+            user-select: none;
+        }
+        .calligraphy-letter:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        @keyframes letterPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .floating-letters {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .float-letter {
+            position: absolute;
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--fg);
+            opacity: 0;
+            animation: floatUp 15s linear infinite;
+            text-shadow: 0 0 20px var(--glow-cyan);
+        }
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+        }
+        .main-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 50%, var(--accent-tertiary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 20px var(--glow-cyan)); }
+            100% { filter: drop-shadow(0 0 40px var(--glow-pink)); }
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+        .input-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+        @keyframes cardEntrance {
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .input-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--accent-tertiary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+        .input-card:hover::before {
+            opacity: 1;
+        }
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .card-header h2 {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.8rem;
+            color: var(--fg);
+            margin-bottom: 8px;
+        }
+        .card-header p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .input-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .input-container {
+            position: relative;
+        }
+        .text-input {
+            width: 100%;
+            padding: 18px 60px 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            color: var(--fg);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+        .text-input::placeholder {
+            color: var(--muted);
+        }
+        .text-input:focus {
+            border-color: var(--accent);
+            background: rgba(0, 245, 212, 0.05);
+            box-shadow: 0 0 30px var(--glow-cyan);
+        }
+        .input-clear {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: none;
+        }
+        .input-clear.visible {
+            display: flex;
+        }
+        .input-clear:hover {
+            color: var(--accent-secondary);
+            background: rgba(247, 37, 133, 0.1);
+        }
+        .buttons-container {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn:hover::before {
+            opacity: 1;
+        }
+        .btn-text {
+            background: linear-gradient(135deg, var(--accent) 0%, #00c4a7 100%);
+            color: var(--bg);
+        }
+        .btn-text:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px var(--glow-cyan);
+        }
+        .btn-voice {
+            background: linear-gradient(135deg, var(--accent-secondary) 0%, #c9184a 100%);
+            color: white;
+        }
+        .btn-voice:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px var(--glow-pink);
+        }
+        .btn-voice.recording {
+            animation: pulse 1s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 var(--glow-pink); }
+            50% { box-shadow: 0 0 0 15px transparent; }
+        }
+        .voice-waves {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 20px;
+        }
+        .voice-waves.active {
+            display: flex;
+        }
+        .wave-bar {
+            width: 4px;
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            animation: waveAnim 0.5s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(1) { animation-delay: 0s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+        @keyframes waveAnim {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+        .status-message {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            display: none;
+        }
+        .status-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        .status-message.success {
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .status-message.recording {
+            background: rgba(247, 37, 133, 0.1);
+            border: 1px solid var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+        .deco-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFloat 8s linear infinite;
+        }
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
+        }
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+        .footer-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+        }
+        .footer-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        /* ─────────────────────────────────────────────── */
+        /*               RESULT CARD STYLING                 */
+        /* ─────────────────────────────────────────────── */
+        .result-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(218, 165, 32, 0.18);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 580px;
+            margin: 2.5rem auto 0;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-shadow: 
+                0 15px 50px rgba(0, 245, 212, 0.12),
+                inset 0 0 35px rgba(218, 165, 32, 0.06);
+            transform: translateY(60px);
+            opacity: 0;
+        }
+        .result-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--accent-tertiary));
+            opacity: 0.25;
+            z-index: -1;
+            filter: blur(12px);
+            transition: opacity 0.4s ease;
+        }
+        .result-card:hover::before {
+            opacity: 0.45;
+        }
+        .result-item {
+            padding: 1.1rem 1.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1.15rem;
+            color: var(--fg);
+            direction: rtl;
+            text-align: right;
+            transition: background 0.3s ease;
+        }
+        .result-item:hover {
+            background: rgba(0, 245, 212, 0.04);
+        }
+        .result-item.surah-number,
+        .result-item.ayah-number {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 1.05rem;
+            letter-spacing: 0.4px;
+        }
+        .result-item.ayah-content {
+            font-family: 'Amiri Quran', 'Traditional Arabic', 'Scheherazade New', 'Aref Ruqaa', serif;
+            font-size: clamp(1.9rem, 6.2vw, 3rem);
+            line-height: 2.15;
+            letter-spacing: 0.6px;
+            text-align: center;
+            direction: rtl;
+            color: #f0e8d9;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+            padding: 2.8rem 2rem 2.2rem;
+            margin: 1.5rem 0 0.8rem;
+            border-radius: 16px;
+            border: 1px solid rgba(218, 165, 32, 0.22);
+            box-shadow: 
+                inset 0 0 30px rgba(218, 165, 32, 0.09),
+                0 8px 35px rgba(0, 0, 0, 0.55);
+            text-shadow: 
+                0 2px 12px rgba(0, 0, 0, 0.7),
+                0 0 15px rgba(218, 165, 32, 0.25);
+            font-weight: 400;
+            position: relative;
+        }
+        .result-item.ayah-content::after {
+            content: '';
+            position: absolute;
+            bottom: 1.2rem;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.4;
+            border-radius: 2px;
+        }
+        .result-item.not-found {
+            color: var(--accent-secondary);
+            text-align: center;
+            font-size: 1.3rem;
+            padding: 2rem;
+            font-weight: 500;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        @media (max-width: 640px) {
+            .input-card, .result-card {
+                padding: 1.8rem 1.4rem;
+                margin: 2rem auto 0;
+            }
+            .result-item.ayah-content {
+                font-size: clamp(1.7rem, 7vw, 2.4rem);
+                padding: 2.2rem 1.6rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="deco-grid"></div>
+        <div class="calligraphy-bg" aria-hidden="true">
+            <span class="calligraphy-letter">صدى القرآن</span>
+        
+        </div>
+        <div class="floating-letters" id="floatingLetters" aria-hidden="true"></div>
+        <div id="particles" aria-hidden="true"></div>
+    </div>
+
+    <main class="main-content">
+        <header class="header">
+            <h1 class="calligraphy-font">صدى القرآن</h1>
+            <p>اقْرَؤُوا القُرْآنَ، فَإِنَّهُ يَأْتِي يَومَ القِيَامَةِ شَفِيعًا لِأَصْحَابِهِ</p>
+        </header>
+
+        <div class="input-card">
+            <div class="card-header">
+                <h2 class="calligraphy-font">أدخل النص</h2>
+                <p>اكتب أو استخدم الصوت لإدخال النص</p>
+            </div>
+            <form method="POST" action="/" id="mainForm" class="input-form">
+                <div class="input-container">
+                    <input
+                        type="text"
+                        class="text-input"
+                        id="textInput"
+                        name="text"
+                        placeholder="اكتب شيئاً جميلاً..."
+                        aria-label="حقل إدخال النص"
+                    >
+                    <button type="button" class="input-clear" id="clearBtn" aria-label="مسح النص">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="buttons-container">
+                    <button type="submit" class="btn btn-text" id="textBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                        <span>إرسال</span>
+                    </button>
+             
+                  <button type="button" id="voiceBtn" onclick="startRecording()" class="btn btn-voice">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mic-icon">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <line x1="12" y1="19" x2="12" y2="23"></line>
+        <line x1="8" y1="23" x2="16" y2="23"></line>
+    </svg>
+    <div class="voice-waves" id="voiceWaves">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+    </div>
+    <span class="voice-text">تسجيل صوتي</span>
+</button>
+                </div>
+            </form>
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        {% if content %}
+        <div class="result-card">
+            <div class="result-item surah-number">رقم السورة: {{ content.0 }}</div>
+            <div class="result-item ayah-number">رقم الآية: {{ content.1 }}</div>
+            <div class="result-item ayah-content">{{ content.2 }}</div>
+        </div>
+        {% else %}
+        <div class="result-card">
+            <div class="result-item not-found">لم يتم العثور</div>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer class="footer">
+        <!-- يمكنك إضافة روابط إذا أردت -->
+    </footer>
+
+  <script>
+    // ── DOM refs ──────────────────────────────────────────
+    const textInput       = document.getElementById('textInput');
+    const clearBtn        = document.getElementById('clearBtn');
+    const voiceWaves      = document.getElementById('voiceWaves');
+    const statusMessage   = document.getElementById('statusMessage');
+    const floatingLettersContainer = document.getElementById('floatingLetters');
+    const particlesContainer       = document.getElementById('particles');
+    const card = document.querySelector('.input-card');
+
+    // ── Floating letters ──────────────────────────────────
+    const arabicLetters = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+
+    function createFloatingLetters() {
+        for (let i = 0; i < 15; i++) {
+            const letter = document.createElement('span');
+            letter.className = 'float-letter';
+            letter.textContent = arabicLetters[Math.floor(Math.random() * arabicLetters.length)];
+            letter.style.left = Math.random() * 100 + '%';
+            letter.style.fontSize = (Math.random() * 60 + 40) + 'px';
+            letter.style.animationDelay = (Math.random() * 15) + 's';
+            letter.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            floatingLettersContainer.appendChild(letter);
+        }
+    }
+
+    function createParticles() {
+        const colors = ['#00f5d4', '#f72585', '#fee440'];
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = (Math.random() * 8) + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    createFloatingLetters();
+    createParticles();
+
+    // ── Clear button ──────────────────────────────────────
+    textInput.addEventListener('input', function () {
+        clearBtn.classList.toggle('visible', this.value.length > 0);
+    });
+
+    clearBtn.addEventListener('click', function () {
+        textInput.value = '';
+        clearBtn.classList.remove('visible');
+        textInput.focus();
+    });
+
+    // ── Card tilt effect ──────────────────────────────────
+    card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = (y - rect.height / 2) / 20;
+        const rotateY = (rect.width / 2 - x) / 20;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+    });
+
+    // ── Helpers ───────────────────────────────────────────
+    function setStatus(text, type) {
+        statusMessage.textContent = text;
+        statusMessage.className = `status-message visible ${type}`;
+    }
+
+    function resetVoiceBtn() {
+        const voiceBtn = document.getElementById('voiceBtn');
+        voiceBtn.classList.remove('recording');
+        voiceWaves.classList.remove('active');
+        voiceWaves.style.display = 'none';
+        document.querySelector('.mic-icon').style.display = 'block';
+        document.querySelector('.voice-text').textContent = 'تسجيل صوتي';
+    }
+
+    // ── Main recording function ───────────────────────────
+   function startRecording() {
+    const voiceBtn = document.getElementById('voiceBtn');
+
+    // Update UI → waiting state
+    voiceBtn.classList.add('recording');
+    document.querySelector('.voice-text').textContent = 'استعد...';
+    setStatus('⏳ انتظر ثانية واحدة ثم تكلم...', 'recording');
+
+    // Wait 1 second then start recording
+    setTimeout(() => {
+        voiceWaves.classList.add('active');
+        voiceWaves.style.display = 'flex';
+        document.querySelector('.mic-icon').style.display = 'none';
+        document.querySelector('.voice-text').textContent = 'جاري التسجيل...';
+        setStatus('🎙️ تكلم الآن!', 'recording');
+
+        fetch('/recording')
+            .then(response => {
+                if (!response.ok) throw new Error('server error');
+                return response.text();
+            })
+            .then(data => {
+                resetVoiceBtn();
+                const cleaned = data.trim();
+
+                if (!cleaned || cleaned === 'None' || cleaned.startsWith('error:')) {
+                    setStatus('❌ ' + (cleaned || 'لم يتم التعرف على الصوت'), 'recording');
+                } else {
+                    textInput.value = cleaned;
+                    clearBtn.classList.add('visible');
+                    setStatus('✅ تم التعرف: ' + cleaned, 'success');
+                }
+
+                setTimeout(() => statusMessage.classList.remove('visible'), 4000);
+            })
+            .catch(err => {
+                console.error("Error:", err);
+                resetVoiceBtn();
+                setStatus('❌ حدث خطأ في الاتصال', 'recording');
+                setTimeout(() => statusMessage.classList.remove('visible'), 3000);
+            });
+
+    }, 1000); // ⏳ 1 second delay
+}
+</script>
+</body>
+</html>
